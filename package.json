@@ -1,0 +1,8 @@
+{
+  "name": "mmm-diabetes-changes",
+  "version": "1.0.0",
+  "description": "MagicMirror 2 module to show pod and sensor changes.",
+  "dependencies": {
+    "undici": "^7.16.0"
+  }
+}

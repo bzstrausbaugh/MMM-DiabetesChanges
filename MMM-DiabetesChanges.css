@@ -1,0 +1,36 @@
+.MMM-DiabetesChanges .wrapper {
+  vertical-align: top;
+  display: flex;
+  flex-direction: row;
+}
+
+.MMM-DiabetesChanges .label {
+  text-align: center;
+}
+
+.MMM-DiabetesChanges .service {
+  display: flex;
+  flex-direction: column;
+  padding-left: 15px;
+}
+
+.MMM-DiabetesChanges .left {
+  font-size: var(--font-size-small);
+}
+
+.MMM-DiabetesChanges .okay {
+  color: #00ff00;
+}
+
+.MMM-DiabetesChanges .dayOf {
+  color: #ffff00;
+}
+
+.MMM-DiabetesChanges .late {
+  color: #ff0000;
+}
+
+.MMM-DiabetesChanges .last {
+  font-size: var(--font-size-xsmall);
+  filter: brightness(75%);
+}
