@@ -1,23 +1,19 @@
 function getDifference(dateTime, expirationDays) {
   const futureDate = dayjs(dateTime).add(expirationDays, 'day');
   const now = dayjs();
-  console.log(
-    'dt',
-    dateTime,
-    dayjs(dateTime),
-    dayjs(dateTime).add(expirationDays, 'day'),
-    now
-  );
+  const hoursRemaining = futureDate.diff(now, 'hours');
+  let days = Math.floor(hoursRemaining / 24);
+  let hours = hoursRemaining - days * 24;
 
-  let hours = futureDate.diff(now, 'hours');
-  const days = Math.floor(hours / 24);
-  hours = hours - days * 24;
+  if (days < 0) {
+    days = Math.max(0, days);
+    hours = hoursRemaining;
+  }
 
   return { days, hours };
 }
 
 function updateDates(payload) {
-  console.log('Payload', payload);
   const dexcomDiff = getDifference(payload.dexcom, 10);
   const omnipodDiff = getDifference(payload.omnipod, 3);
   document.getElementById('dexcom-left').innerText = `${dexcomDiff.days} day${
@@ -36,7 +32,7 @@ function updateDates(payload) {
   document.getElementById('omnipod-left').classList.remove('late');
 
   if (dexcomDiff.days < 1) {
-    if (dexcomDiff.hours < 1) {
+    if (dexcomDiff.hours < 0) {
       document.getElementById('dexcom-left').classList.add('late');
     } else {
       document.getElementById('dexcom-left').classList.add('dayOf');
@@ -46,7 +42,7 @@ function updateDates(payload) {
   }
 
   if (omnipodDiff.days < 1) {
-    if (omnipodDiff.hours < 1) {
+    if (omnipodDiff.hours < 0) {
       document.getElementById('omnipod-left').classList.add('late');
     } else {
       document.getElementById('omnipod-left').classList.add('dayOf');
@@ -56,10 +52,10 @@ function updateDates(payload) {
   }
 
   document.getElementById('dexcom-reading').innerText = dayjs(
-    payload.dexcom
+    payload.dexcom,
   ).format('MM/DD HH:mm');
   document.getElementById('omnipod-reading').innerText = dayjs(
-    payload.omnipod
+    payload.omnipod,
   ).format('MM/DD HH:mm');
 }
 Module.register('MMM-DiabetesChanges', {
